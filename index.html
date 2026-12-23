@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passalong | Buy and sell things people have stopped using</title>
+<meta name="description" content="A design preview of Passalong, a marketplace where anyone can list and sell.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 16 13 5h16v22H13z' fill='%23ffcf3a'/%3E%3Ccircle cx='13' cy='16' r='3' fill='%2310163a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="notice">Design preview. Sample items only, with no real sales or payments.</p>
+<header class="top">
+  <a class="logo" href="#browse">Passalong</a>
+  <nav aria-label="Main">
+    <a href="#browse">Browse</a><a href="#orders">Orders</a><a href="#shop">My shop</a>
+    <a class="btn" href="#sell">Sell something</a>
+  </nav>
+</header>
+<main>
+  <section id="v-browse">
+    <div class="intro">
+      <div><h1>Sell the stuff you’ve stopped using</h1><p>Listing is free. When something sells, you keep 80% and we take 20%.</p></div>
+      <div class="calc">
+        <label for="calcIn">If it sells for <output id="calcPrice"></output></label>
+        <input id="calcIn" type="range" min="5" max="500" step="5" value="60">
+        <p class="keep">you keep <b id="calcKeep"></b></p>
+      </div>
+    </div>
+    <div class="tools">
+      <label class="search"><span class="sr">Search items</span><input id="q" type="search" placeholder="Search items"></label>
+      <div id="cats" class="cats" role="group" aria-label="Categories"></div>
+      <label class="sort"><span class="sr">Sort by</span><select id="sort"><option value="new">Newest first</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></label>
+    </div>
+    <div id="grid" class="grid" aria-live="polite"></div>
+  </section>
+
+  <section id="v-sell" class="page" hidden>
+    <h2>List an item</h2>
+    <form id="sellForm" class="sell">
+      <div>
+        <label class="photo" id="photoBox"><input id="photo" type="file" accept="image/*"><span id="photoText">Add a photo you took yourself</span></label>
+      </div>
+      <div>
+        <label>What is it? <input name="title" maxlength="60" required></label>
+        <div class="two">
+          <label>Category <select name="cat" id="sellCat"></select></label>
+          <label>Condition <select name="cond"><option>Like new</option><option selected>Good</option><option>Well used</option></select></label>
+        </div>
+        <label>Describe it, including any flaws <textarea name="desc" rows="4" maxlength="500" required></textarea></label>
+        <label>Price in dollars <input name="price" type="number" min="1" max="10000" step="0.01" inputmode="decimal" required></label>
+        <div id="split" class="split"></div>
+        <label class="check"><input type="checkbox" required> <span>This is mine to sell, it’s genuine, and it’s legal to sell. No fakes or stolen goods.</span></label>
+        <button class="btn" type="submit">Publish listing</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="v-orders" class="page" hidden><h2>Your orders</h2><div id="orders"></div></section>
+  <section id="v-shop" class="page" hidden><h2>My shop</h2><div id="shop"></div></section>
+  <section id="v-owner" class="page" hidden><h2>Owner dashboard</h2><p class="hint">This is what you see as the owner of the marketplace. In the real version it sits behind your private login.</p><div id="owner"></div></section>
+</main>
+<footer><p><b>Passalong</b> is a design preview. Items, sellers and prices are samples, and everything you add stays in this browser.</p><a href="#owner">Owner dashboard</a></footer>
+<dialog id="dlg" aria-label="Item"></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
